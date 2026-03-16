@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Didático - Fiscalização AET e VUC | AMC Fortaleza</title>
+    <style>
+        @media print {
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                padding: 7mm 9mm;
+                font-size: 8pt;
+                line-height: 1.2;
+                color: #000 !important;
+                background: white !important;
+                max-width: none !important;
+                width: 100% !important;
+            }
+            .no-print { display: none !important; }
+            .container {
+                box-shadow: none !important;
+                padding: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+            }
+            /* Cabeçalho — largura total, compacto */
+            .header {
+                padding: 3px 0 4px 0 !important;
+                margin-bottom: 4px !important;
+                border-bottom-width: 2px !important;
+                page-break-inside: avoid;
+            }
+            .header h1 { font-size: 11pt !important; margin-bottom: 1px !important; }
+            .header .subtitle { font-size: 7.5pt !important; margin: 1px 0 !important; }
+            /* Objetivo — largura total, compacto */
+            .objetivo {
+                padding: 4px 8px !important;
+                margin: 0 0 5px 0 !important;
+                page-break-inside: avoid;
+            }
+            .objetivo h2 { font-size: 8.5pt !important; margin-bottom: 1px !important; }
+            .objetivo p  { font-size: 8pt !important; }
+            /* 2 colunas para o conteúdo principal */
+            .conteudo-colunas {
+                column-count: 2 !important;
+                column-gap: 7mm !important;
+            }
+            /* Seções fluem entre colunas/páginas naturalmente */
+            .secao {
+                margin: 0 0 5px 0 !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+            .secao h2 {
+                font-size: 8.5pt !important;
+                margin: 0 0 2px 0 !important;
+                padding-bottom: 1px !important;
+                border-bottom-width: 1px !important;
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+            .secao h3 {
+                font-size: 8pt !important;
+                margin: 3px 0 1px 0 !important;
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+            .secao p, .secao li { font-size: 8pt !important; line-height: 1.2 !important; }
+            ul, ol { margin: 1px 0 1px 12px !important; padding: 0 !important; }
+            li { margin: 0 !important; }
+            table { margin: 2px 0 !important; font-size: 7.5pt !important; width: 100% !important; }
+            th, td { padding: 2px 4px !important; }
+            .destaque, .alerta, .sucesso {
+                padding: 3px 6px !important;
+                margin: 2px 0 !important;
+                break-inside: avoid;
+            }
+            .proibicao-total {
+                padding: 4px 6px !important;
+                margin: 2px 0 !important;
+                break-inside: avoid;
+            }
+            .regra-importante {
+                padding: 3px 6px !important;
+                margin: 2px 0 !important;
+                font-size: 8pt !important;
+                break-inside: avoid;
+            }
+            .infracao-box {
+                padding: 4px 6px !important;
+                margin: 2px 0 !important;
+                break-inside: avoid;
+            }
+            .erro-comum {
+                padding: 1px 6px !important;
+                margin: 2px 0 !important;
+                font-size: 7.5pt !important;
+            }
+            .checkbox-list li { font-size: 7.5pt !important; }
+            h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+            /* Rodapé — largura total */
+            .footer {
+                column-span: all !important;
+                margin-top: 5px !important;
+                padding-top: 3px !important;
+                font-size: 7.5pt !important;
+            }
+        }
+        @media screen and (max-width: 768px) {
+            body { padding: 0; font-size: 13px; line-height: 1.5; }
+            .container { padding: 10px; box-shadow: none; }
+            .botoes { margin: 10px 0; flex-direction: row; gap: 8px; }
+            button { flex: 1; padding: 10px 8px; font-size: 12px; }
+            .header h1 { font-size: 19px; }
+            .header .subtitle { font-size: 11px; margin: 3px 0; }
+            .secao { margin: 20px 0; }
+            .secao h2 { font-size: 16px; }
+            .secao h3 { font-size: 14px; }
+            .secao p, .secao li { font-size: 12px; }
+            table { font-size: 11px; overflow-x: auto; display: block; }
+            th, td { padding: 5px; }
+            ol, ul { margin-left: 18px; padding-left: 0; }
+            li { margin: 8px 0; }
+            .destaque, .alerta, .sucesso, .proibicao-total { padding: 10px; margin: 10px 0; }
+            .regra-importante { padding: 12px; margin: 10px 0; font-size: 13px; }
+            .infracao-box { padding: 12px; }
+            .checkbox-list li { font-size: 11px; }
+            .erro-comum { padding: 8px 10px; margin: 8px 0; font-size: 11px; }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6; color: #333; max-width: 900px;
+            margin: 0 auto; padding: 20px; background: #f5f5f5;
+        }
+        .container { background: white; padding: 40px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 4px solid #d32f2f; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { color: #d32f2f; font-size: 28px; margin-bottom: 10px; }
+        .header .subtitle { color: #666; font-size: 16px; font-weight: 600; }
+        .objetivo { background: #fff3e0; border-left: 4px solid #ff9800; padding: 20px; margin: 30px 0; }
+        .objetivo h2 { color: #ff9800; margin-bottom: 10px; }
+        .secao { margin: 40px 0; page-break-inside: avoid; }
+        .secao h2 { color: #1976d2; font-size: 22px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #1976d2; }
+        .secao h3 { color: #0277bd; font-size: 18px; margin: 20px 0 10px 0; }
+        .destaque { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin: 15px 0; }
+        .alerta { background: #ffebee; border-left: 4px solid #f44336; padding: 15px; margin: 15px 0; }
+        .sucesso { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin: 15px 0; }
+        .proibicao-total { background: #c62828; color: white; padding: 20px; margin: 20px 0; border-radius: 5px; font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #1976d2; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f5f5f5; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .checkbox-list { list-style: none; margin-left: 0; }
+        .checkbox-list li:before { content: "☐ "; color: #1976d2; font-weight: bold; margin-right: 10px; }
+        .regra-importante { background: #fff9c4; border: 3px solid #fbc02d; padding: 20px; margin: 20px 0; font-weight: 600; font-size: 18px; text-align: center; }
+        .botoes { display: flex; gap: 10px; margin: 15px 0; justify-content: center; }
+        button { background: #1976d2; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; font-size: 14px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: background 0.3s; }
+        button:hover { background: #0d47a1; }
+        .erro-comum { background: #ffcdd2; padding: 10px 15px; margin: 10px 0; border-radius: 5px; }
+        .infracao-box { background: #ffe0b2; border: 3px solid #f57c00; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .infracao-box h3 { color: #e65100; margin-bottom: 15px; }
+        .footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 2px solid #ddd; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="botoes no-print">
+        <button onclick="imprimirPDF()">🖨️ Imprimir/Salvar PDF</button>
+        <button onclick="baixarTexto()">📥 Baixar TXT</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📘 MANUAL DIDÁTICO</h1>
+            <div class="subtitle">Fiscalização de Caminhões, AET e VUC – AMC Fortaleza</div>
+            <div class="subtitle">Baseado nas Portarias AMC nº 115/2015 e 102/2024</div>
+            <div class="subtitle" style="margin-top: 10px; color: #1976d2;">
+                <strong>Setor Responsável: NULOG - Núcleo de Logística</strong><br>
+                📱 WhatsApp: (85) 8166-7049
+            </div>
+        </div>
+
+        <div class="objetivo">
+            <h2>🎯 OBJETIVO</h2>
+            <p>Orientar os agentes de trânsito da AMC quanto à fiscalização da circulação de caminhões, verificação da Autorização Especial de Trânsito (AET), enquadramento do Veículo Urbano de Carga (VUC) e aplicação correta das exceções previstas nas Portarias AMC nº 115/2015 e 102/2024.</p>
+        </div>
+
+        <div class="conteudo-colunas">
+
+        <div class="secao">
+            <h2>1️⃣ ÁREAS E HORÁRIOS COM RESTRIÇÃO</h2>
+
+            <h3>📍 Base Legal</h3>
+            <p>A restrição à circulação de caminhões é regulamentada por <strong>sinalização viária do tipo R-9</strong> – "Proibido Trânsito de Caminhões" (Art. 2º).</p>
+
+            <h3>🗺️ Principais Áreas e Horários com Restrição</h3>
+            <table>
+                <tr><th>Área/Via</th><th>Horários de Restrição</th></tr>
+                <tr><td><strong>CENTRO</strong></td><td>2ª a 6ª: 7h às 20h<br>Sábados: 7h às 15h</td></tr>
+                <tr><td><strong>ALDEOTA / MEIRELES</strong><br>(Quadrilátero)</td><td>2ª a 6ª: 6h às 20h<br>Sábados: 6h às 13h</td></tr>
+                <tr><td><strong>CORREDORES COM RESTRIÇÃO</strong><br>(Ex: Av. Santos Dumont, Av. Barão de Studart, etc.)</td><td>2ª a 6ª: 6h às 20h<br>Sábados: 6h às 13h</td></tr>
+                <tr><td><strong>AV. PROFESSOR GOMES DE MATOS</strong><br>(Corredor 18)</td><td>2ª a 6ª: 6h às 20h<br>Sábados: 6h às 13h</td></tr>
+                <tr><td><strong>AV. BEIRA-MAR</strong><br>(Av. Pres. Kennedy)</td><td>2ª a 6ª: 0h às 9h e 16h às 24h<br><strong>Sábados e Domingos: PERÍODO INTEGRAL</strong></td></tr>
+            </table>
+
+            <div class="proibicao-total">
+                <h3 style="color: white; margin-bottom: 10px;">🚫 VIAS COM PROIBIÇÃO ABSOLUTA</h3>
+                <p style="margin: 5px 0;">Circulação de caminhões <strong>PROIBIDA EM PERÍODO INTEGRAL</strong>, mesmo com AET válida:</p>
+                <ul style="margin-top: 10px; list-style-position: inside;">
+                    <li><strong>Rua dos Tabajaras</strong> (e vias de acesso)</li>
+                    <li><strong>Avenida Monsenhor Tabosa</strong></li>
+                    <li><strong>Avenida Beira-Mar</strong> (sábados e domingos)</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 14px;">⚠️ Condições geométricas e operacionais / Regulamentação específica</p>
+            </div>
+
+            <div class="destaque">
+                <h3>📋 Corredores com Restrição:</h3>
+                <ol style="column-count: 2; column-gap: 20px;">
+                    <li>Av. Antônio Sales</li>
+                    <li>Rua Padre Valdevino / Rua Beni Carvalho</li>
+                    <li>Rua Pinto Madeira / Rua Torres Câmara</li>
+                    <li>Av. Santos Dumont</li>
+                    <li>Rua Costa Barros</li>
+                    <li>Rua Pereira Filgueiras / Av. Dom Luís / Rua Júlio Abreu</li>
+                    <li>Rua Tenente Benévolo</li>
+                    <li>Rua Dep. Moreira da Rocha</li>
+                    <li>Rua Frederico Borges</li>
+                    <li>Rua Frei Mansueto</li>
+                    <li>Av. Barão de Studart</li>
+                    <li>Av. Desembargador Moreira / Av. Gov. Raul Barbosa</li>
+                    <li>Av. Sen. Virgílio Távora</li>
+                    <li>Av. 13 de Maio / Av. Pontes Vieira</li>
+                    <li>Rua João Carvalho / Av. Pe. Antônio Tomás</li>
+                    <li>Av. Rui Barbosa</li>
+                    <li>Av. Heráclito Graça</li>
+                    <li>Av. Professor Gomes de Matos</li>
+                </ol>
+                <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 5px; border: 2px solid #1976d2;">
+                    <p style="font-weight: 600; color: #1976d2; margin-bottom: 10px;">📍 QUADRILÁTEROS:</p>
+                    <div style="margin: 10px 0;">
+                        <p style="font-weight: 600; margin-bottom: 5px;">Centro:</p>
+                        <ul>
+                            <li>Rua Castro e Silva</li>
+                            <li>Ruas Gen. Bezerril / Conde D'Eu / Sena Madureira / Av. Visconde do Rio Branco</li>
+                            <li>Av. Domingos Olímpio</li>
+                            <li>Av. do Imperador</li>
+                        </ul>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <p style="font-weight: 600; margin-bottom: 5px;">Aldeota / Meireles:</p>
+                        <ul>
+                            <li>Rua João Carvalho / Av. Pe. Antônio Tomás</li>
+                            <li>Av. Senador Virgílio Távora</li>
+                            <li>Av. Antônio Justa / Av. da Abolição</li>
+                            <li>Av. Barão de Studart</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 15px;"><strong>Consulte lista COMPLETA no site da AMC</strong></p>
+            </div>
+
+            <div class="alerta">
+                <strong>⚠️ ATENÇÃO DO AGENTE — CIRCULAÇÃO SERÁ <u>PROIBIDA</u> NAS ÁREAS E CORREDORES COM RESTRIÇÃO quando:</strong>
+                <ul>
+                    <li>Houver sinalização de regulamentação R-9;</li>
+                    <li>O caminhão não possuir AET vigente (dentro do prazo de validade);</li>
+                    <li>O processo de obtenção estiver suspenso por não aprovação da análise documental.</li>
+                </ul>
+            </div>
+
+            <div class="sucesso">
+                <strong>✅ ATENÇÃO DO AGENTE — CIRCULAÇÃO SERÁ <u>PERMITIDA</u> NAS ÁREAS E CORREDORES COM RESTRIÇÃO quando:</strong>
+                <ul>
+                    <li>O veículo tiver AET vigente;</li>
+                    <li>O veículo de carga atender ao disposto no Art. 2º, §2º da Portaria AMC 102/2024 (isentos de AET);</li>
+                    <li>O veículo tiver com a VVM agendada pelo setor competente (Portaria AMC 102/2024, Art. 2º §1º e Art. 7º §1º).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>2️⃣ AUTORIZAÇÃO ESPECIAL DE TRÂNSITO (AET)</h2>
+
+            <h3>📋 O que é a AET?</h3>
+            <p>Documento expedido pela AMC que autoriza caminhões e demais veículos de carga a circular em áreas com restrição (Art. 6º). A AET é <strong>exclusiva para veículos de carga</strong>, especificamente caminhões — Espécie/Tipo no CRLV: <strong>Carga Caminhão</strong>.</p>
+
+            <div class="sucesso">
+                <strong>✅ Requisitos para Circular:</strong>
+                <ol>
+                    <li>Caminhões com AET válida, devidamente cadastrados no site da AMC (Art. 2º, §1º), OU</li>
+                    <li>Veículos enquadrados nas exceções legais do Art. 2º, §2º</li>
+                </ol>
+            </div>
+
+            <div class="alerta">
+                <strong>🚫 Sem AET Válida:</strong><br>
+                A circulação em área restrita <strong>configura infração de trânsito</strong>.
+            </div>
+
+            <div class="destaque">
+                <h3>⚠️ IMPORTANTE: NÃO EXISTE RENOVAÇÃO DE AET</h3>
+                <p>Quando a AET perde a validade, é necessário <strong>abrir um NOVO PROCESSO</strong> completo no site da AMC.</p>
+                <p style="margin-top: 10px;">O processo anterior encerrado não pode ser "renovado" — é preciso solicitar uma nova autorização do início.</p>
+            </div>
+
+            <div class="destaque">
+                <p><strong>📌 Observações importantes sobre a AET:</strong></p>
+                <ul>
+                    <li><strong>AET não é documento de porte obrigatório</strong>, exceto para veículos superdimensionados — o agente verifica a regularidade diretamente no sistema da AMC.</li>
+                    <li><strong>AET não autoriza estacionamento</strong> nem execução de serviço em via pública — autoriza apenas a <strong>circulação</strong> do veículo nas áreas e corredores com restrição.</li>
+                    <li>Consultar sempre a <strong>Espécie/Tipo constante no CRLV</strong>: deve constar "Carga Caminhão".</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>3️⃣ VEÍCULO URBANO DE CARGA (VUC)</h2>
+
+            <h3>📐 Definição Oficial (Art. 12)</h3>
+            <p>É considerado VUC o caminhão que atenda <strong>simultaneamente</strong> às seguintes dimensões máximas:</p>
+            <table>
+                <tr><th>Dimensão</th><th>Limite Máximo</th></tr>
+                <tr><td><strong>Largura</strong> (sem retrovisores)</td><td>2,50 m</td></tr>
+                <tr><td><strong>Comprimento Total</strong></td><td>7,20 m</td></tr>
+                <tr><td><strong>Altura Total</strong> (incluindo carga)</td><td>4,40 m</td></tr>
+            </table>
+
+            <div class="alerta">
+                <h3>⚠️ IMPORTANTE PARA O AGENTE</h3>
+                <div style="margin: 15px 0;">
+                    <strong>✅ VUC cadastrado com AET válida:</strong>
+                    <ul>
+                        <li>Pode circular em período <strong>INTEGRAL</strong> nas áreas restritas (Art. 13)</li>
+                        <li>A AET tem validade de 12 meses (Art. 13, §4º)</li>
+                        <li><strong>Exceto</strong> na Rua dos Tabajaras, Av. Monsenhor Tabosa e Av. Beira-Mar (finais de semana)</li>
+                    </ul>
+                </div>
+                <div style="margin: 15px 0;">
+                    <strong>❌ VUC NÃO é isento de AET:</strong>
+                    <ul>
+                        <li>Continua sendo classificado como <strong>caminhão</strong></li>
+                        <li><strong>PRECISA</strong> estar cadastrado e com AET válida</li>
+                        <li>Sem AET, mesmo sendo VUC, <strong>NÃO PODE CIRCULAR</strong> em área restrita</li>
+                    </ul>
+                </div>
+                <div style="margin: 15px 0; padding: 15px; background: #fff9c4; border-radius: 5px;">
+                    <strong>📌 REGRA IMPORTANTE:</strong><br>
+                    Porte menor NÃO dispensa AET. O critério é a existência de autorização válida.
+                </div>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>4️⃣ DIFERENÇA PRÁTICA NA FISCALIZAÇÃO</h2>
+
+            <div class="sucesso">
+                <strong>🚚 Caminhão Classificado como VUC (com AET válida):</strong>
+                <ul>
+                    <li>✅ Circulação autorizada em <strong>tempo integral</strong> (24h)</li>
+                    <li>✅ Todas as áreas com restrição</li>
+                    <li>🚫 Exceto: Rua dos Tabajaras, Av. Monsenhor Tabosa e Av. Beira-Mar (finais de semana)</li>
+                </ul>
+            </div>
+
+            <div class="destaque">
+                <strong>🚛 Caminhão que NÃO é VUC:</strong><br>
+                Depende do tipo de AET concedida:
+                <ul>
+                    <li>Pode ter horário restrito (ex: 10h às 16h)</li>
+                    <li>Pode ser vinculada a atividade específica</li>
+                    <li>Validade varia conforme o tipo de autorização</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>5️⃣ VISTORIA VEICULAR MUNICIPAL (VVM)</h2>
+
+            <h3>🔍 O que é verificado na VVM? (Art. 3º)</h3>
+            <ul>
+                <li>Regularidade documental</li>
+                <li>Equipamentos obrigatórios do CTB</li>
+                <li>Condições de segurança do veículo</li>
+                <li>Estado de conservação</li>
+            </ul>
+
+            <h3>⚙️ Quando é exigida?</h3>
+            <ul>
+                <li>Requisito <strong>obrigatório</strong> para concessão da AET</li>
+                <li>Para <strong>novo processo de AET</strong> (após vencimento)</li>
+            </ul>
+
+            <div class="alerta">
+                <strong>🚫 Consequência da não aprovação:</strong>
+                <ul>
+                    <li>AET não é concedida</li>
+                    <li>Veículo <strong>proibido de circular</strong> nas áreas restritas (Art. 3º, §5º)</li>
+                </ul>
+            </div>
+
+            <div class="sucesso">
+                <strong>✅ VVM Agendada:</strong> Veículo com VVM agendada pelo NULOG tem a <strong>circulação permitida</strong> nas áreas e corredores com restrição enquanto aguarda a vistoria (Art. 2º §1º e Art. 7º §1º).
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>6️⃣ TAXA DE EXPEDIENTE (TESD)</h2>
+
+            <h3>💰 O que é?</h3>
+            <p>A <strong>Taxa de Expediente e Serviços Diversos (TESD)</strong> é uma taxa de expediente instituída pela Prefeitura Municipal de Fortaleza, recolhida pela SEFIN e legalizada no Art. 371 do Código Tributário do Município. Sua utilização é <strong>consumada no momento em que o analista do NULOG analisa, aprova ou indefere o processo</strong> de solicitação de AET — o simples pagamento da taxa não garante a concessão da AET.</p>
+
+            <div class="destaque">
+                <h3>🚦 PAPEL DO AGENTE EM CAMPO</h3>
+                <p><strong>❌ O agente NÃO fiscaliza o pagamento da TESD</strong></p>
+                <p><strong>✅ O agente fiscaliza APENAS a existência de AET válida</strong></p>
+                <p style="margin-top: 10px; font-weight: 600;">👉 Alegação de pagamento de taxa NÃO supre a ausência de AET</p>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>7️⃣ VEÍCULOS ISENTOS DE AET (Art. 2º, §2º)</h2>
+
+            <div class="sucesso">
+                <h3>✅ DISPENSADOS de AET:</h3>
+                <ul>
+                    <li>🔹 Veículos de carga das <strong>Forças Armadas</strong></li>
+                    <li>🔹 Veículos de carga das <strong>Forças Públicas de Segurança</strong></li>
+                    <li>🔹 Veículos de <strong>operação e fiscalização de trânsito</strong></li>
+                    <li>🔹 Veículos de <strong>transporte de valores</strong> (não há exigência de AET prevista na Portaria AMC 102/2024)</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>📌 Observações:</strong></p>
+                <ul>
+                    <li>A dispensa é automática; não precisam solicitar AET</li>
+                    <li>Devem observar as normas gerais do CTB</li>
+                    <li>A exceção <strong>não se estende</strong> a outros órgãos ou prestadores</li>
+                    <li><strong>⚠️ Veículo de carga da categoria OFICIAL não necessariamente está isento de AET</strong> — a isenção é definida pelo uso/finalidade, não pela categoria patrimonial do veículo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>8️⃣ VEÍCULOS DE UTILIDADE PÚBLICA</h2>
+
+            <h3>🏛️ Definição (Art. 14 e 15)</h3>
+            <p>Veículos prestadores de serviços essenciais, devidamente identificados com o nome da empresa contratada/credenciada pelo órgão público.</p>
+
+            <h3>📋 Exemplos (Art. 14, §1º):</h3>
+            <ul>
+                <li>Manutenção de redes de energia elétrica (ex: <strong>ENEL</strong>)</li>
+                <li>Manutenção de redes de água e esgoto (ex: <strong>CAGECE</strong>)</li>
+                <li>Conservação e sinalização viária pela AMC</li>
+                <li>Coleta de lixo a serviço da Administração Pública</li>
+            </ul>
+
+            <div class="alerta">
+                <h3>⚠️ ATENÇÃO CRÍTICA - ERRO COMUM!</h3>
+                <p><strong>Esses veículos NÃO são isentos de AET!</strong></p>
+                <p style="margin-top: 10px;">✅ Têm <strong>isenção do pagamento da TESD</strong> (Art. 16, §1º)</p>
+                <p>❌ Mas <strong>PRECISAM de AET expedida pela AMC</strong> (Art. 16, §2º)</p>
+            </div>
+
+            <div class="sucesso">
+                <strong>🕐 Horário de Circulação:</strong>
+                <ul>
+                    <li>Circulação em <strong>tempo integral</strong> (Art. 17)</li>
+                    <li>Validade: até 12 meses (Art. 17)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>9️⃣ OUTROS VEÍCULOS QUE EXIGEM AET</h2>
+
+            <h3>🚧 Construção Civil (Art. 19)</h3>
+            <ul>
+                <li>Betoneiras, materiais de construção</li>
+                <li><strong>Horário:</strong> Segunda a sexta, 10h às 16h</li>
+                <li><strong>Validade:</strong> até 12 meses</li>
+            </ul>
+
+            <h3>⚠️ Produtos Perigosos (Art. 18)</h3>
+            <ul>
+                <li>Combustíveis (diesel, gasolina, GLP), gases industriais</li>
+                <li><strong>Horário:</strong> Segunda a sexta, 10h às 16h</li>
+                <li><strong>Validade:</strong> 12 meses</li>
+            </ul>
+
+            <h3>🚛 Veículos Superdimensionados (Art. 20)</h3>
+            <ul>
+                <li>Caminhões com mais de 3 eixos; Bitruck, Rodotrem, Bitrenzão, Roll On Roll off</li>
+                <li><strong>Validade:</strong> até 30 dias</li>
+                <li>Podem exigir escolta da AMC</li>
+                <li><strong>⚠️ AET é documento de porte obrigatório apenas para esta categoria</strong></li>
+            </ul>
+
+            <div class="alerta">
+                <strong>⚠️ ATENÇÃO ESPECIAL — Veículos do Art. 20, §1º, §2º e §3º (Arts. 14, 15, 20 e 24 da Portaria 102/2024):</strong><br>
+                <strong>NÃO PODEM CIRCULAR PELAS ÁREAS E CORREDORES COM RESTRIÇÃO, MESMO COM AET.</strong>
+                <p style="margin-top: 10px;"><strong>Exceção:</strong> os veículos previstos nos Incisos XIX e XX poderão circular quando utilizados nas atividades:</p>
+                <ul>
+                    <li>Serviço de Utilidade Pública (Art. 15);</li>
+                    <li>Transporte de Resíduos Sólidos (Art. 24, Inc. III).</li>
+                </ul>
+            </div>
+
+            <h3>🚨 Socorro Mecânico (Art. 28)</h3>
+            <ul>
+                <li>Guinchos com até 3 eixos</li>
+                <li><strong>Horário:</strong> Tempo integral</li>
+                <li><strong>Validade:</strong> 12 meses</li>
+            </ul>
+
+            <h3>♻️ Resíduos Sólidos (Art. 27)</h3>
+            <ul>
+                <li>Coleta privada de lixo; deve ter credenciamento da SCSP</li>
+                <li><strong>Horário:</strong> Tempo integral</li>
+                <li><strong>Validade:</strong> até 12 meses</li>
+            </ul>
+
+            <h3>🏠 Serviços Diversos (Art. 29)</h3>
+            <ul>
+                <li>Caminhão de mudança (10h às 16h)</li>
+                <li>Caminhão-tanque de água potável (integral)</li>
+                <li>Esgotamento sanitário privado (integral)</li>
+            </ul>
+        </div>
+
+        <div class="secao">
+            <h2>🔟 CAMINHONETES × CAMINHÕES</h2>
+
+            <div class="destaque">
+                <h3>⚠️ CRITÉRIO DE CLASSIFICAÇÃO</h3>
+                <p><strong>O que define se precisa de AET é a classificação oficial do veículo (tipo de veículo)</strong>, não a aparência. Consultar sempre <strong>Espécie/Tipo no CRLV</strong>: deve constar "Carga Caminhão".</p>
+            </div>
+
+            <h3>🚙 Veículos que PARECEM caminhão mas podem NÃO ser:</h3>
+            <p>(Consultar tipo de veículo no sistema — podem ser "utilitário" ou "camioneta")</p>
+            <ul>
+                <li><strong>VW Street</strong></li>
+                <li><strong>Ford Transit</strong></li>
+                <li><strong>Alguns modelos da Iveco</strong></li>
+                <li>VW Amarok (depende da versão)</li>
+                <li>Ford Ranger (depende da versão)</li>
+            </ul>
+
+            <h3>🚚 Veículos que EXIGEM AET (classificados como caminhão):</h3>
+            <ul>
+                <li><strong>Ford F-250</strong></li>
+                <li><strong>Ford F-350</strong></li>
+                <li><strong>Dodge RAM 2500 e 3500</strong></li>
+            </ul>
+
+            <div class="regra-importante">
+                👉 REGRA IMPORTANTE: Consultar sempre o tipo de veículo no sistema!<br>
+                O tipo de veículo registrado define a necessidade de AET.
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>1️⃣1️⃣ ENQUADRAMENTO DA INFRAÇÃO</h2>
+
+            <div class="infracao-box">
+                <h3>⚖️ INFRAÇÃO: Circulação de Caminhão em Área Restrita sem AET</h3>
+                <table style="margin-top: 15px;">
+                    <tr><th>Item</th><th>Descrição</th></tr>
+                    <tr><td><strong>Código</strong></td><td>574-63</td></tr>
+                    <tr><td><strong>Artigo CTB</strong></td><td>Art. 187</td></tr>
+                    <tr><td><strong>Descrição</strong></td><td>Transitar em local ou horário não permitido pela regulamentação estabelecida pela autoridade competente</td></tr>
+                    <tr><td><strong>Especificação</strong></td><td><strong>Para caminhão</strong></td></tr>
+                    <tr><td><strong>Natureza</strong></td><td>Média</td></tr>
+                    <tr><td><strong>Penalidade</strong></td><td>Multa + 4 pontos na CNH</td></tr>
+                    <tr><td><strong>Medida Administrativa</strong></td><td>Inexistente</td></tr>
+                </table>
+
+                <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 5px;">
+                    <p><strong>📝 Como lavrar o Auto de Infração:</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li>Verificar a presença de sinalização R-9 no local</li>
+                        <li>Confirmar horário da infração (verificar se está dentro do período de restrição da via)</li>
+                        <li>Confirmar classificação do veículo como caminhão (consultar Espécie/Tipo no CRLV e no sistema)</li>
+                        <li>Verificar regularidade da AET no sistema da AMC (não é documento de porte obrigatório, exceto superdimensionados)</li>
+                        <li>Verificar se não se enquadra em exceção legal (Forças de Segurança/Armadas/Fiscalização/Transporte de Valores)</li>
+                        <li>Constatada a infração: <strong>lavrar o auto</strong></li>
+                        <li><strong>Enquadramento: Código 574-63 | Art. 187 CTB (para caminhão)</strong></li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 15px; padding: 15px; background: #fff3cd; border-left: 4px solid #ff9800; border-radius: 5px;">
+                    <p><strong>⚠️ ATENÇÕES ESPECIAIS:</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>Veículo estacionado:</strong> Caminhão estacionado em área com restrição NÃO configura infração, pois pode ter transitado em horário permitido</li>
+                        <li><strong>AET não autoriza estacionamento</strong> nem execução de serviço em via pública — apenas a circulação</li>
+                        <li>Para <strong>Rua dos Tabajaras</strong> e <strong>Av. Monsenhor Tabosa</strong>: proibição em período integral (24h), mesmo com AET</li>
+                        <li>Para <strong>Av. Beira-Mar</strong> aos finais de semana: proibição integral, mesmo com AET</li>
+                        <li><strong>Em caso de dúvida:</strong> Contatar o NULOG (85) 8166-7049 para esclarecimentos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>🧠 CHECKLIST OPERACIONAL</h2>
+
+            <div class="destaque">
+                <h3>Ao fiscalizar um veículo em área restrita:</h3>
+                <ul class="checkbox-list">
+                    <li><strong>Há sinalização de restrição (R-9)?</strong><br>
+                    → Se não houver: circulação liberada</li>
+
+                    <li><strong>Está dentro do horário de restrição da via?</strong><br>
+                    → Centro: 2ª a 6ª (7h-20h), Sáb (7h-15h)<br>
+                    → Aldeota/Corredores: 2ª a 6ª (6h-20h), Sáb (6h-13h)<br>
+                    → Av. Beira-Mar: 2ª a 6ª (0h-9h e 16h-24h), Sáb/Dom (integral)<br>
+                    → Rua dos Tabajaras e Av. Monsenhor Tabosa: <strong>Período integral (24h)</strong></li>
+
+                    <li><strong>O veículo é classificado como caminhão?</strong><br>
+                    → Consultar Espécie/Tipo no CRLV e no sistema (deve constar "Carga Caminhão")<br>
+                    → Atenção: VW Street, Ford Transit, Iveco podem não ser caminhões<br>
+                    → Se não for caminhão: sem restrição</li>
+
+                    <li><strong>É veículo isento de AET?</strong><br>
+                    → Forças de Segurança, Forças Armadas, Fiscalização de Trânsito, Transporte de Valores: isentos (Art. 2º, §2º)<br>
+                    → Categoria OFICIAL não garante isenção automaticamente</li>
+
+                    <li><strong>Possui AET válida? (verificar no sistema)</strong><br>
+                    → AET não é documento de porte obrigatório — consultar diretamente no sistema da AMC<br>
+                    → VUC com AET: circulação integral (exceto Tabajaras, Mons. Tabosa e Beira-Mar finais de semana)<br>
+                    → Outros: verificar horário e tipo de autorização</li>
+
+                    <li><strong>AET compatível com horário/atividade/local?</strong><br>
+                    → Ex: AET de construção civil é 10h-16h; AET de socorro mecânico é integral<br>
+                    → Av. Beira-Mar finais de semana: proibição integral mesmo com AET</li>
+                </ul>
+            </div>
+
+            <div class="alerta">
+                <h3>➡️ INFRAÇÃO CONFIGURADA quando:</h3>
+                <ul>
+                    <li>❌ Não há AET válida (verificado no sistema)</li>
+                    <li>❌ AET vencida (não existe renovação — precisa abrir novo processo)</li>
+                    <li>❌ Processo de AET suspenso por não aprovação da análise documental</li>
+                    <li>❌ Circulação fora do horário permitido pela AET</li>
+                    <li>❌ Circulação dentro do horário de restrição da via sem AET</li>
+                    <li>❌ Veículo não se enquadra em exceção legal</li>
+                    <li>❌ Circulação na Rua dos Tabajaras ou Av. Monsenhor Tabosa (proibição integral, mesmo com AET)</li>
+                    <li>❌ Circulação na Av. Beira-Mar aos finais de semana (proibição integral, mesmo com AET)</li>
+                </ul>
+                <p style="margin-top: 15px; font-weight: 600; color: #d32f2f;">
+                    📋 ENQUADRAMENTO: Código 574-63 | Art. 187 CTB<br>
+                    Infração Média | Multa + 4 pontos | Medida Administrativa: Inexistente
+                </p>
+            </div>
+        </div>
+
+        <div class="secao">
+            <h2>✔️ ERROS COMUNS A EVITAR</h2>
+
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "A AET venceu, mas pode renovar"<br><strong>✅ CORRETO:</strong> NÃO existe renovação! Precisa abrir um NOVO PROCESSO completo</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "VUC não precisa de AET"<br><strong>✅ CORRETO:</strong> VUC PRECISA de AET, mas pode circular em horário integral</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "Veículo de serviço essencial é isento"<br><strong>✅ CORRETO:</strong> Somente Forças de Segurança/Armadas, Fiscalização de Trânsito e Transporte de Valores são isentos. Serviços públicos como ENEL e CAGECE precisam de AET (mas têm isenção de taxa)</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "Pagou a taxa, pode circular"<br><strong>✅ CORRETO:</strong> Pagamento de taxa não substitui AET válida. A taxa é consumada na análise do processo pelo NULOG</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "ENEL, CAGECE não precisam de AET"<br><strong>✅ CORRETO:</strong> PRECISAM de AET (mas são isentos do pagamento da taxa)</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "Ford Transit é caminhão, precisa de AET"<br><strong>✅ CORRETO:</strong> Depende da classificação no CRLV. Consultar sempre Espécie/Tipo no sistema</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "Com AET pode circular em qualquer lugar, qualquer horário"<br><strong>✅ CORRETO:</strong> Rua dos Tabajaras, Av. Monsenhor Tabosa e Av. Beira-Mar (finais de semana) são PROIBIDAS mesmo com AET</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "Av. Professor Gomes de Matos é proibida mesmo com AET"<br><strong>✅ CORRETO:</strong> Gomes de Matos tem restrição de horário (2ª a 6ª: 6h-20h, Sáb: 6h-13h), mas pode circular com AET válida</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "Av. Beira-Mar aos finais de semana é liberado com AET"<br><strong>✅ CORRETO:</strong> 2ª a 6ª: restrição 0h-9h e 16h-24h | Sáb/Dom: proibição integral, mesmo com AET</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "Veículo OFICIAL está isento de AET"<br><strong>✅ CORRETO:</strong> A categoria OFICIAL não garante isenção. O que importa é o uso/finalidade do veículo</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "AET autoriza o veículo a estacionar e trabalhar na via"<br><strong>✅ CORRETO:</strong> AET autoriza apenas a <strong>circulação</strong> — não autoriza estacionamento nem execução de serviço em via pública</div>
+            <div class="erro-comum"><strong>❌ ERRO:</strong> "O condutor deve portar a AET no veículo"<br><strong>✅ CORRETO:</strong> AET não é documento de porte obrigatório (exceto veículos superdimensionados). O agente verifica diretamente no sistema da AMC</div>
+        </div>
+
+        <div class="secao">
+            <h2>📞 CONTATO E DÚVIDAS</h2>
+
+            <div class="destaque">
+                <h3>🏢 Setor Responsável:</h3>
+                <p><strong>NULOG - Núcleo de Logística</strong></p>
+                <p>📱 WhatsApp: <strong>(85) 8166-7049</strong></p>
+                <p>🌐 Site: www.amc.fortaleza.ce.gov.br</p>
+            </div>
+
+            <div class="alerta">
+                <h3>📋 Documentação na Abordagem:</h3>
+                <ul>
+                    <li>✅ <strong>AET não é documento de porte obrigatório</strong> — verificar regularidade diretamente no sistema da AMC</li>
+                    <li>✅ Exceto veículos superdimensionados: AET deve estar no veículo</li>
+                    <li>✅ Documentação do veículo (Art. 133 CTB — porte pode ser dispensado se o agente verificar regularidade no sistema)</li>
+                </ul>
+            </div>
+        </div>
+
+        </div> <!-- fim conteudo-colunas -->
+
+        <div class="footer">
+            <p><strong>📚 BASE LEGAL</strong></p>
+            <p>Este manual é baseado integralmente nas <strong>Portarias AMC nº 115/2015 e 102/2024</strong></p>
+            <p style="margin-top: 10px;">Para consultas e casos omissos, consultar:</p>
+            <ul style="list-style: none; margin: 10px 0;">
+                <li>• Site oficial da AMC</li>
+                <li>• Mapa de Restrições atualizado</li>
+                <li>• Setor de AET da AMC (NULOG)</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>Versão 3.0 (Revisada e Atualizada) | Janeiro/2026</strong></p>
+            <p><strong>Autarquia Municipal de Trânsito e Cidadania – AMC Fortaleza</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function imprimirPDF() {
+            try { window.print(); } catch (e) { alert('Erro ao imprimir. Use Ctrl+P ou Cmd+P para imprimir manualmente.'); }
+        }
+        function baixarTexto() {
+            try {
+                const container = document.querySelector('.container');
+                if (!container) { alert('Erro: conteúdo não encontrado'); return; }
+                const texto = container.innerText;
+                const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'Manual_AET_VUC_AMC_Fortaleza.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            } catch (e) { alert('Erro ao baixar arquivo: ' + e.message); }
+        }
+    </script>
+</body>
+</html>
